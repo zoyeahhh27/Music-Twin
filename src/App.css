@@ -715,29 +715,74 @@
     text-align: right;
   }
 
+  /* Mobile About: a compact editorial record shelf. */
+  .mt-home .mt-genres {
+    padding-block: 44px;
+  }
+
+  .mt-home .mt-genres .mt-section-label {
+    font-size: 10px;
+    letter-spacing: 1px;
+  }
+
   .mt-home .mt-genre-heading {
-    margin: 28px 0;
+    display: block;
+    margin: 16px 0 26px;
   }
 
   .mt-home .mt-genre-heading h2 {
-    font-size: clamp(35px, 9vw, 65px);
+    font-size: clamp(30px, 8.5vw, 58px);
+    line-height: 1.08;
+    letter-spacing: -0.015em;
   }
 
   .mt-home .mt-genre-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 12px;
+    gap: clamp(10px, 3.5vw, 20px);
+    align-items: stretch;
+  }
+
+  .mt-home .mt-genre-card {
+    display: flex;
+    flex-direction: column;
+    border: 0;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #262626;
+  }
+
+  .mt-home .mt-genre-image {
+    aspect-ratio: 1;
+  }
+
+  .mt-home .mt-genre-number {
+    display: none;
   }
 
   .mt-home .mt-genre-caption {
-    padding: 12px 10px;
+    flex: 1;
+    min-height: 46px;
+    justify-content: flex-start;
+    padding: 12px clamp(9px, 3vw, 16px);
   }
 
   .mt-home .mt-genre-caption h3 {
-    font-size: 19px;
+    font-size: clamp(15px, 4.3vw, 23px);
+    line-height: 1.15;
+    overflow-wrap: anywhere;
   }
 
   .mt-home .mt-genre-caption svg {
-    width: 16px;
+    display: none;
+  }
+
+  .mt-home .mt-genre-note {
+    max-width: 28ch;
+    margin: 26px auto 0;
+    color: #d8d5ca;
+    font-size: clamp(20px, 5.8vw, 28px);
+    line-height: 1.2;
+    text-wrap: balance;
   }
 
   .mt-home .mt-preview {
