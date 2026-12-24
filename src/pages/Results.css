@@ -929,13 +929,15 @@
   /* SCREEN LAYOUT */
 
   .rd-page.rd-paginated {
-    height: 100dvh;
-    min-height: 0;
-    padding-bottom: 0;
-    overflow: hidden;
+    min-height: 100vh;
+    min-height: 100dvh;
+    height: auto;
+    padding-bottom: calc(108px + env(safe-area-inset-bottom, 0px));
+    overflow-x: clip;
+    overflow-y: visible;
 
-    display: grid;
-    grid-template-rows: auto auto minmax(0, 1fr) auto;
+    display: flex;
+    flex-direction: column;
   }
 
   .rd-paginated .rd-nav {
@@ -1066,24 +1068,22 @@
     background: #12883e;
   }
 
-  /* SCROLL ONLY THE ACTIVE PAGE */
+  /* Let the browser scroll vertically; only the active page is rendered visually. */
 
   .rd-paginated .rd-container {
     display: flex;
     flex-direction: column;
+    flex: 1 0 auto;
 
     width: 100%;
     min-width: 0;
     min-height: 0;
+    margin: 0;
 
     padding: 18px 16px 24px;
 
-    overflow-y: auto;
-    overflow-x: hidden;
-
-    overscroll-behavior: contain;
-    -webkit-overflow-scrolling: touch;
-    touch-action: pan-y;
+    overflow: visible;
+    touch-action: pan-y pinch-zoom;
   }
 
   /* HIDE INACTIVE ANALYTICS PAGES */
@@ -1176,6 +1176,10 @@
   .rd-page .rd-mobile-footer {
     display: block;
     width: 100%;
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
 
     padding: 12px 20px
       calc(12px + env(safe-area-inset-bottom, 0px));
