@@ -260,7 +260,30 @@
   user-select: none;
 }
 
-.mt-home .mt-strip > div {
+.mt-home .mt-strip-track {
+  display: flex;
+  flex: 0 0 auto;
+  width: max-content;
+  animation: mt-strip-scroll 32s linear infinite;
+}
+
+.mt-home .mt-strip-group {
+  display: flex;
+  flex: 0 0 auto;
+  min-width: 100vw;
+  justify-content: space-around;
+}
+
+@keyframes mt-strip-scroll {
+  from { transform: translateX(-50%); }
+  to { transform: translateX(0); }
+}
+
+.mt-home .mt-strip:hover .mt-strip-track {
+  animation-play-state: paused;
+}
+
+.mt-home .mt-strip .mt-strip-segment {
   display: flex;
   align-items: center;
   gap: 28px;
@@ -693,7 +716,11 @@
     font-size: 14px;
   }
 
-  .mt-home .mt-strip > div {
+  .mt-home .mt-strip-track {
+    animation-duration: 26s;
+  }
+
+  .mt-home .mt-strip .mt-strip-segment {
     font-size: 20px;
     gap: 20px;
     padding-right: 20px;
