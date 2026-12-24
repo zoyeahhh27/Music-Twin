@@ -849,57 +849,56 @@ a[href="/upload"],
   transform: translateY(-3px);
 }
 
-/* Keep the headline and vinyl side by side on phones. */
+/* Mobile hero: preserve the two-column desktop composition. */
 @media (max-width: 700px) {
   .mt-home { --edge: clamp(16px, 5vw, 24px); }
   .mt-home .mt-nav { min-height: 60px; padding-block: 11px; }
   .mt-home .mt-hero {
     grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
-    grid-template-areas:
-      "title art"
-      "details details";
-    gap: 18px clamp(7px, 2vw, 14px);
+    gap: clamp(7px, 2vw, 14px);
     align-items: center;
-    padding-top: clamp(24px, 6vw, 40px);
-    padding-bottom: 28px;
-    padding-inline: clamp(14px, 4vw, 24px);
+    padding: clamp(26px, 8vw, 48px) clamp(14px, 4vw, 24px) clamp(30px, 8vw, 50px);
   }
-  .mt-home .mt-hero-copy { display: contents; }
+  .mt-home .mt-hero-copy { display: block; min-width: 0; }
   .mt-home .mt-hero h1 {
-    grid-area: title;
     min-width: 0;
     font-size: clamp(27px, 9vw, 60px);
     line-height: 1.02;
   }
-  .mt-home .mt-hero-details {
-    grid-area: details;
-    min-width: 0;
-  }
-  .mt-home .mt-hero-description {
-    font-size: 14px;
-    margin-top: 0;
-    line-height: 1.55;
-    max-width: 100%;
-  }
+  .mt-home .mt-hero-details { min-width: 0; }
   .mt-home .mt-hero .mt-button {
-    margin-top: 2px;
+    margin-top: clamp(12px, 3.8vw, 24px);
     min-height: 44px;
-    padding: 10px 13px;
-    font-size: 10px;
-    gap: 10px;
+    padding: 9px clamp(8px, 2.5vw, 14px);
+    font-size: clamp(9px, 2.5vw, 12px);
+    letter-spacing: 0;
+    gap: clamp(6px, 2vw, 12px);
+    max-width: 100%;
+    text-align: left;
+  }
+  .mt-home .mt-hero .mt-button svg {
+    width: clamp(14px, 4vw, 20px);
+    height: clamp(14px, 4vw, 20px);
+  }
+  .mt-home .mt-hero .mt-spotify {
+    margin-top: clamp(10px, 3vw, 18px);
+    gap: 5px;
+  }
+  .mt-home .mt-hero .mt-spotify span {
+    font-size: clamp(7px, 1.8vw, 10px);
+    letter-spacing: .25px;
+  }
+  .mt-home .mt-hero .mt-spotify img {
+    width: clamp(50px, 14vw, 80px);
     max-width: 100%;
   }
-  .mt-home .mt-hero .mt-button svg { width: 17px; height: 17px; }
-  .mt-home .mt-spotify { margin-top: 15px; gap: 8px; }
-  .mt-home .mt-spotify img { width: 74px; max-width: 100%; }
   .mt-home .mt-hero-art {
-    grid-area: art;
     width: 100%;
     max-width: 100%;
-    padding: clamp(4px, 1.2vw, 8px);
+    padding: clamp(5px, 1.5vw, 10px);
   }
   .mt-home .mt-record-frame {
-    aspect-ratio: 1;
+    aspect-ratio: 1 / 1.08;
     width: 100%;
   }
   .mt-home .mt-record {
@@ -908,9 +907,17 @@ a[href="/upload"],
     object-fit: cover;
     object-position: 50% 62%;
   }
-  /* The sleeve captions are too small to read at phone sizes. */
   .mt-home .mt-art-top,
-  .mt-home .mt-art-bottom { display: none; }
+  .mt-home .mt-art-bottom {
+    display: flex;
+    font-size: clamp(7px, 1.8vw, 10px);
+    letter-spacing: .15px;
+    gap: 4px;
+    line-height: 1.25;
+  }
+  .mt-home .mt-art-top { padding-bottom: 7px; }
+  .mt-home .mt-art-bottom { padding-top: 7px; }
+  .mt-home .mt-art-bottom svg { width: 13px; height: 13px; flex-shrink: 0; }
   .mt-home .mt-record-sticker {
     width: clamp(32px, 10vw, 62px);
     height: clamp(32px, 10vw, 62px);
@@ -923,6 +930,12 @@ a[href="/upload"],
     height: clamp(9px, 2.8vw, 15px);
     margin-bottom: 1px;
   }
+}
+
+@media (max-width: 375px) {
+  .mt-home .mt-art-top,
+  .mt-home .mt-art-bottom { display: none; }
+  .mt-home .mt-record-frame { aspect-ratio: 4 / 5; }
 }
 
 @media (max-width: 360px) {
