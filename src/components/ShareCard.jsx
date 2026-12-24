@@ -168,7 +168,7 @@ export default function ShareCard({ result }) {
       ctx.font = 'italic 62px "Instrument Serif", Georgia, serif';
 
       ctx.fillText(
-        "Music is a love language.",
+        "Two tastes. One soundtrack.",
         540,
         1640,
         880
@@ -254,7 +254,7 @@ export default function ShareCard({ result }) {
         </div>
 
         <p className="share-signature">
-          Music is a love language.
+          Two tastes. One soundtrack.
         </p>
 
         <p className="ws-small">
