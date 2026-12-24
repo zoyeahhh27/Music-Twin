@@ -177,10 +177,6 @@ export default function Upload() {
               <br />
               you vibe.
             </h1>
-
-            <p className="upload-quote">
-              The songs we love say things we never do.
-            </p>
           </motion.header>
 
           {/* SPOTIFY STATUS */}
@@ -348,10 +344,6 @@ export default function Upload() {
               </div>
             )}
 
-            <p className="demo-notice">
-              Two musical worlds, one shared story.
-            </p>
-
           </div>
 
         </div>
@@ -360,7 +352,6 @@ export default function Upload() {
 
         <footer className="upload-footer">
           <span>MUSIC TWIN — 2026</span>
-          <span>Music is a love language.</span>
         </footer>
 
       </main>
