@@ -821,11 +821,6 @@ export default function Wrapped() {
 
           </div>
 
-          <p className="ws-small">
-            Our score measures playlist similarity,
-            not relationship compatibility.
-          </p>
-
         </div>
       ),
     },
