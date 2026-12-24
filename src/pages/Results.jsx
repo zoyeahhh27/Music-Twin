@@ -91,7 +91,6 @@ export default function Results() {
   const [expanded, setExpanded] = useState(false);
   const [page, setPage] = useState(0);
 
-  const contentRef = useRef(null);
   const tabsRef = useRef(null);
   const touchStart = useRef(null);
 
@@ -102,8 +101,9 @@ export default function Results() {
   }
 
   useEffect(() => {
-    if (contentRef.current) {
-      contentRef.current.scrollTop = 0;
+    // Mobile pages use the browser's native document scroll.
+    if (window.matchMedia('(max-width: 760px)').matches) {
+      window.scrollTo({ top: 0, behavior: 'instant' });
     }
 
     const activeTab =
@@ -314,7 +314,6 @@ export default function Results() {
 
       <div
         className="rd-container"
-        ref={contentRef}
         onTouchStart={handleTouchStart}
         onTouchEnd={handleTouchEnd}
         onTouchCancel={() => {
