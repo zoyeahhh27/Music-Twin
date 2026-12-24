@@ -106,12 +106,6 @@ function Home() {
             </h1>
 
             <div className="mt-hero-details">
-              <p className="mt-hero-description">
-                Different playlists. Shared feelings.
-                Discover how closely your music taste
-                matches someone else's.
-              </p>
-
               <a className="mt-button" href="/upload">
                 FIND YOUR MUSIC TWIN
                 <ArrowRight size={22} />
