@@ -176,7 +176,6 @@ function Home() {
         <section className="mt-genres" id="about">
           <div className="mt-section-label">
             <span>01 / THE CONNECTION</span>
-            <span>GOOD TASTE IS MEANT TO BE SHARED.</span>
           </div>
 
           <div className="mt-genre-heading">
@@ -185,12 +184,6 @@ function Home() {
               <br />
               <span>SAME FREQUENCY.</span>
             </h2>
-
-            <p>
-              From late-night indie to Bollywood classics,
-              every playlist tells a different story.
-              What happens when two stories meet?
-            </p>
           </div>
 
           <div className="mt-genre-grid">
