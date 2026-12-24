@@ -1,16 +1,71 @@
-# React + Vite
+# Music Twin
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+**Different playlists. Shared feelings.**
 
-Currently, two official plugins are available:
+Music Twin is an independent music taste comparison app that turns two playlists into a personalized compatibility score, an interactive music story, and detailed analytics.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+[Try Music Twin live](https://music-twin-psi.vercel.app/)
 
-## React Compiler
+## Features
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- Compare two personal song lists without an account using manual input.
+- Explore a ten-slide animated Wrapped experience and downloadable PNG share card.
+- Discover shared songs, shared artists, artist frequency comparisons, and cross-playlist recommendations.
+- Try a sample comparison with fictional playlist data.
+- Responsive desktop and mobile layouts.
+- Spotify OAuth with PKCE and playlist import integration for authorized development use, subject to Spotify's permissions and developer policies.
 
-## Expanding the Oxlint configuration
+## How it works
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and Oxlint's TypeScript related rules in your project.
+Enter one song per line in the format `Song — Artist` or `Song | Artist` for each person. Music Twin normalizes and deduplicates manually entered songs, then compares the two playlists.
+
+| Component | Metric | Weight |
+| --- | --- | --- |
+| Shared songs | Dice similarity | 30% |
+| Shared artists | Dice similarity | 25% |
+| Artist preference | Cosine similarity of artist frequencies | 30% |
+| Top artists | Dice similarity of top-ten artist sets | 15% |
+
+The overall score is a weighted playlist similarity measure, not a prediction of relationship compatibility. Song matching uses track IDs when available and normalized name/artist information for manual input.
+
+## Tech stack
+
+- React and Vite
+- JavaScript
+- CSS and Framer Motion
+- Lucide icons
+- Canvas API for share-card export
+- Spotify Web API and OAuth PKCE (development integration)
+- GitHub and Vercel
+
+## Run locally
+
+```bash
+git clone https://github.com/zoyeahhh27/Music-Twin.git
+cd Music-Twin
+npm ci
+npm run dev -- --host 127.0.0.1
+```
+
+Manual comparisons and the sample demo require no Spotify credentials.
+
+For local authorized Spotify testing, configure an appropriate Spotify application, its registered loopback callback and the client environment variables. Do not commit secrets or access tokens. The public deployment uses manual comparison by default; the optional Spotify production feature must only be enabled when access and permitted use have been clarified.
+
+## Production build
+
+```bash
+npm run build
+npm run preview
+```
+
+The included Vercel SPA rewrite supports direct navigation to the app's routes.
+
+## Privacy and scope
+
+Manual playlist calculations run in the browser. Comparison results are stored in session storage rather than a server database. The sample demo uses fictional data. The public deployment does not include the local background audio file.
+
+Music Twin is not affiliated with or endorsed by Spotify.
+
+---
+
+Built by [Zoya Azfareen](https://github.com/zoyeahhh27).

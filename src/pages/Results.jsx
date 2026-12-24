@@ -339,7 +339,9 @@ export default function Results() {
             <p className="rd-muted">
               {r.isDemo
                 ? 'Demo comparison'
-                : 'Based on your selected Spotify playlists'}
+                : r.source === 'manual'
+                  ? 'Based on your manually entered playlists'
+                  : 'Based on your selected Spotify playlists'}
             </p>
 
           </header>

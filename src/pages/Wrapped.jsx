@@ -458,28 +458,32 @@ export default function Wrapped() {
           </p>
 
           <p className="ws-small">
-            Based on your selected playlists.
+            {result.source === "manual"
+              ? "Based on your manually entered playlists."
+              : "Based on your selected playlists."}
           </p>
 
           {result.isDemo && (
             <p className="ws-small">Sample comparison</p>
           )}
 
-          <button
-            className="ws-sound-button"
-            onClick={toggleMusic}
-            type="button"
-          >
-            {playing ? (
-              <VolumeX size={18} />
-            ) : (
-              <Volume2 size={18} />
-            )}
-
-            {playing
-              ? "Pause background music"
-              : "Enjoy with sound"}
-          </button>
+          {import.meta.env.DEV && (
+  <button
+              className="ws-sound-button"
+              onClick={toggleMusic}
+              type="button"
+            >
+              {playing ? (
+                <VolumeX size={18} />
+              ) : (
+                <Volume2 size={18} />
+              )}
+  
+              {playing
+                ? "Pause background music"
+                : "Enjoy with sound"}
+            </button>
+          )}
 
         </div>
       ),

@@ -48,7 +48,7 @@ const STEPS = [
     number: "01",
     icon: Link2,
     title: "DROP YOUR PLAYLIST.",
-    text: "Paste the Spotify playlist that sounds most like you.",
+    text: "Enter the songs that sound most like you, or connect Spotify when available.",
   },
   {
     number: "02",
@@ -122,8 +122,15 @@ function Home() {
             </a>
 
             <div className="mt-spotify">
-              <span>COMPARE PLAYLISTS FROM</span>
-              <img src="/spotify-logo.svg" alt="Spotify" />
+              {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_SPOTIFY === "true") ? (
+                <>
+                  <span>COMPARE PLAYLISTS FROM</span>
+                  <img src="/spotify-logo.svg" alt="Spotify" />
+                  <span>OR ADD SONGS MANUALLY</span>
+                </>
+              ) : (
+                <span>COMPARE YOUR SONG LISTS · NO LOGIN REQUIRED</span>
+              )}
             </div>
           </motion.div>
 
