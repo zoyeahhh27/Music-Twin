@@ -159,16 +159,22 @@ function Home() {
         {/* TYPOGRAPHIC STRIP */}
 
         <div className="mt-strip">
-          {Array.from({ length: 3 }, (_, i) => (
-            <div key={i} aria-hidden={i !== 0}>
-              <span>YOUR MUSIC</span>
-              <span>✳</span>
-              <span>THEIR MUSIC</span>
-              <span>✳</span>
-              <span>ONE FREQUENCY</span>
-              <span>✳</span>
-            </div>
-          ))}
+          <div className="mt-strip-track">
+            {[0, 1].map((group) => (
+              <div className="mt-strip-group" key={group} aria-hidden={group === 1}>
+                {Array.from({ length: 3 }, (_, i) => (
+                  <div className="mt-strip-segment" key={i} aria-hidden={i !== 0}>
+                    <span>YOUR MUSIC</span>
+                    <span>✳</span>
+                    <span>THEIR MUSIC</span>
+                    <span>✳</span>
+                    <span>ONE FREQUENCY</span>
+                    <span>✳</span>
+                  </div>
+                ))}
+              </div>
+            ))}
+          </div>
         </div>
 
         {/* GENRES */}
