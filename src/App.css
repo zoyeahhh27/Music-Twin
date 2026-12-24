@@ -854,20 +854,21 @@ a[href="/upload"],
   .mt-home { --edge: clamp(16px, 5vw, 24px); }
   .mt-home .mt-nav { min-height: 60px; padding-block: 11px; }
   .mt-home .mt-hero {
-    grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+    grid-template-columns: minmax(0, 1.42fr) minmax(0, 1fr);
     grid-template-areas:
       "title art"
       "details details";
-    gap: 18px clamp(8px, 3vw, 22px);
+    gap: 18px clamp(7px, 2vw, 14px);
     align-items: center;
     padding-top: clamp(24px, 6vw, 40px);
     padding-bottom: 28px;
+    padding-inline: clamp(14px, 4vw, 24px);
   }
   .mt-home .mt-hero-copy { display: contents; }
   .mt-home .mt-hero h1 {
     grid-area: title;
     min-width: 0;
-    font-size: clamp(23px, 7.7vw, 53px);
+    font-size: clamp(27px, 9vw, 60px);
     line-height: 1.02;
   }
   .mt-home .mt-hero-details {
@@ -881,19 +882,21 @@ a[href="/upload"],
     max-width: 100%;
   }
   .mt-home .mt-hero .mt-button {
-    margin-top: 19px;
-    min-height: 46px;
-    padding: 12px 17px;
-    gap: 16px;
+    margin-top: 2px;
+    min-height: 44px;
+    padding: 10px 13px;
+    font-size: 10px;
+    gap: 10px;
     max-width: 100%;
   }
+  .mt-home .mt-hero .mt-button svg { width: 17px; height: 17px; }
   .mt-home .mt-spotify { margin-top: 15px; gap: 8px; }
   .mt-home .mt-spotify img { width: 74px; max-width: 100%; }
   .mt-home .mt-hero-art {
     grid-area: art;
     width: 100%;
     max-width: 100%;
-    padding: clamp(5px, 1.5vw, 10px);
+    padding: clamp(4px, 1.2vw, 8px);
   }
   .mt-home .mt-record-frame {
     aspect-ratio: 1;
