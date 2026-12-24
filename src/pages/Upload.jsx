@@ -7,8 +7,6 @@ import {
   Sparkles,
   LoaderCircle,
   CheckCircle2,
-  Link2,
-  ListMusic,
 } from "lucide-react";
 
 import PlaylistCard, {
@@ -18,7 +16,6 @@ import PlaylistCard, {
 import { loginWithSpotify } from "../utils/spotifyAuth";
 import { getPlaylistTracks } from "../utils/spotifyApi";
 import { calculateCompatibility } from "../utils/compatibility";
-import { parseManualPlaylist } from "../utils/manualPlaylist";
 import { demoPlaylists } from "../data/demoPlaylists";
 
 import "./Upload.css";
@@ -27,78 +24,12 @@ const SPOTIFY_ENABLED =
   import.meta.env.DEV ||
   import.meta.env.VITE_ENABLE_SPOTIFY === "true";
 
-function ManualCard({
-  title,
-  name,
-  setName,
-  songs,
-  setSongs,
-  variant,
-  artwork,
-  disabled,
-}) {
-  const count = songs
-    .split(/\r?\n/)
-    .filter(line => line.trim()).length;
-
-  return (
-    <article className={`playlist-card ${variant} manual-card`}>
-
-      <img
-        className="manual-artwork"
-        src={artwork}
-        alt=""
-      />
-
-      <h2>{title}</h2>
-
-      <label>
-        YOUR NAME
-
-        <input
-          value={name}
-          onChange={e => setName(e.target.value)}
-          placeholder="Enter your name"
-          disabled={disabled}
-        />
-      </label>
-
-      <label>
-        YOUR SONGS
-
-        <textarea
-          value={songs}
-          onChange={e => setSongs(e.target.value)}
-          placeholder={
-            "Yellow — Coldplay\n505 — Arctic Monkeys\nStarboy — The Weeknd"
-          }
-          rows={7}
-          disabled={disabled}
-        />
-      </label>
-
-      <div className="manual-card-footer">
-        <span>Song — Artist</span>
-        <strong>{count} entries</strong>
-      </div>
-
-    </article>
-  );
-}
-
 export default function Upload() {
-  const [mode, setMode] = useState(
-    import.meta.env.DEV ? "spotify" : "manual"
-  );
-
   const [nameA, setNameA] = useState("");
   const [nameB, setNameB] = useState("");
 
   const [urlA, setUrlA] = useState("");
   const [urlB, setUrlB] = useState("");
-
-  const [songsA, setSongsA] = useState("");
-  const [songsB, setSongsB] = useState("");
 
   const [loading, setLoading] = useState(false);
   const [status, setStatus] = useState("");
@@ -112,26 +43,12 @@ export default function Upload() {
     Boolean(nameA.trim()) &&
     Boolean(nameB.trim());
 
-  const spotifyReady =
+  const ready =
     namesReady &&
     connected &&
     isValidPlaylist(urlA) &&
     isValidPlaylist(urlB) &&
     SPOTIFY_ENABLED;
-
-  const manualReady =
-    namesReady &&
-    Boolean(songsA.trim()) &&
-    Boolean(songsB.trim());
-
-  const ready =
-    mode === "spotify" ? spotifyReady : manualReady;
-
-  function changeMode(nextMode) {
-    setMode(nextMode);
-    setError("");
-    setStatus("");
-  }
 
   async function connectSpotify() {
     if (!SPOTIFY_ENABLED) return;
@@ -199,32 +116,12 @@ export default function Upload() {
       setLoading(true);
       setError("");
 
-      let playlistA;
-      let playlistB;
+      setStatus("Retrieving your Spotify playlists...");
 
-      if (mode === "spotify") {
-
-        if (!SPOTIFY_ENABLED) {
-          throw new Error(
-            "Spotify comparison is currently unavailable."
-          );
-        }
-
-        setStatus("Retrieving your Spotify playlists...");
-
-        [playlistA, playlistB] = await Promise.all([
-          getPlaylistTracks(urlA),
-          getPlaylistTracks(urlB),
-        ]);
-
-      } else {
-
-        setStatus("Reading your song lists...");
-
-        playlistA = parseManualPlaylist(songsA);
-        playlistB = parseManualPlaylist(songsB);
-
-      }
+      const [playlistA, playlistB] = await Promise.all([
+        getPlaylistTracks(urlA),
+        getPlaylistTracks(urlB),
+      ]);
 
       setStatus("Finding your shared soundtrack...");
 
@@ -237,7 +134,7 @@ export default function Upload() {
         result,
         nameA.trim(),
         nameB.trim(),
-        mode,
+        "spotify",
         false
       );
 
@@ -286,40 +183,9 @@ export default function Upload() {
             </p>
           </motion.header>
 
-          {/* COMPARISON MODE */}
-
-          <div
-            className="comparison-modes"
-            role="group"
-            aria-label="Choose comparison method"
-          >
-
-            <button
-              className={mode === "spotify" ? "active" : ""}
-              aria-pressed={mode === "spotify"}
-              onClick={() => changeMode("spotify")}
-              disabled={loading}
-            >
-              <Link2 size={18} />
-              Spotify Links
-            </button>
-
-            <button
-              className={mode === "manual" ? "active" : ""}
-              aria-pressed={mode === "manual"}
-              onClick={() => changeMode("manual")}
-              disabled={loading}
-            >
-              <ListMusic size={18} />
-              Manual Playlists
-            </button>
-
-          </div>
-
           {/* SPOTIFY STATUS */}
 
-          {mode === "spotify" ? (
-            <div className="spotify-status">
+          <div className="spotify-status">
 
               <img
                 src="/spotify-logo.svg"
@@ -329,7 +195,7 @@ export default function Upload() {
               {!SPOTIFY_ENABLED ? (
                 <p>
                   Live Spotify comparison is currently
-                  unavailable. Try manual playlists instead.
+                  unavailable. You can still try the demo.
                 </p>
               ) : connected ? (
                 <div className="spotify-connected">
@@ -364,13 +230,7 @@ export default function Upload() {
                 development users.
               </p>
 
-            </div>
-          ) : (
-            <p className="manual-mode-note">
-              One song and artist per line.
-              No Spotify account required.
-            </p>
-          )}
+          </div>
 
           {/* PLAYLIST CARDS */}
 
@@ -382,8 +242,7 @@ export default function Upload() {
                 You
               </h2>
 
-              {mode === "spotify" ? (
-                <PlaylistCard
+              <PlaylistCard
                   number="01"
                   title="Your playlist"
                   subtitle="The soundtrack to your life."
@@ -395,18 +254,6 @@ export default function Upload() {
                   artwork="/images/indie.jpeg"
                   disabled={loading || !SPOTIFY_ENABLED}
                 />
-              ) : (
-                <ManualCard
-                  title="Your playlist"
-                  name={nameA}
-                  setName={setNameA}
-                  songs={songsA}
-                  setSongs={setSongsA}
-                  variant="green-card"
-                  artwork="/images/indie.jpeg"
-                  disabled={loading}
-                />
-              )}
 
             </div>
 
@@ -434,8 +281,7 @@ export default function Upload() {
                 Your twin
               </h2>
 
-              {mode === "spotify" ? (
-                <PlaylistCard
+              <PlaylistCard
                   number="02"
                   title="Their playlist"
                   subtitle="A whole different universe."
@@ -447,18 +293,6 @@ export default function Upload() {
                   artwork="/images/pop.jpeg"
                   disabled={loading || !SPOTIFY_ENABLED}
                 />
-              ) : (
-                <ManualCard
-                  title="Their playlist"
-                  name={nameB}
-                  setName={setNameB}
-                  songs={songsB}
-                  setSongs={setSongsB}
-                  variant="red-card"
-                  artwork="/images/pop.jpeg"
-                  disabled={loading}
-                />
-              )}
 
             </div>
 

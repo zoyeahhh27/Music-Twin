@@ -48,7 +48,7 @@ const STEPS = [
     number: "01",
     icon: Link2,
     title: "DROP YOUR PLAYLIST.",
-    text: "Enter the songs that sound most like you, or connect Spotify when available.",
+    text: "Paste the Spotify playlist that sounds most like you.",
   },
   {
     number: "02",
@@ -126,10 +126,9 @@ function Home() {
                 <>
                   <span>COMPARE PLAYLISTS FROM</span>
                   <img src="/spotify-logo.svg" alt="Spotify" />
-                  <span>OR ADD SONGS MANUALLY</span>
                 </>
               ) : (
-                <span>COMPARE YOUR SONG LISTS · NO LOGIN REQUIRED</span>
+                <span>TRY THE DEMO · NO LOGIN REQUIRED</span>
               )}
             </div>
           </motion.div>
