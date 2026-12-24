@@ -1,0 +1,1238 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+/* ========================================
+   MUSIC TWIN — EDITORIAL MUSIC STORY
+======================================== */
+
+.wrapped-page,
+.wrapped-empty {
+  --ws-black: #121212;
+  --ws-cream: #f3f0e7;
+  --ws-green: #1ed760;
+  --ws-red: #eb3344;
+  --ws-lilac: #d8c7fa;
+  --ws-yellow: #fbe786;
+
+  --ws-display: 'Anton', sans-serif;
+  --ws-serif: 'Instrument Serif', Georgia, serif;
+  --ws-body: 'Space Grotesk', sans-serif;
+
+  font-family: var(--ws-body);
+}
+
+.wrapped-page {
+  position: fixed;
+  inset: 0;
+
+  width: 100%;
+  height: 100dvh;
+
+  display: grid;
+  grid-template-rows:
+    auto
+    minmax(0, 1fr)
+    auto;
+
+  overflow: hidden;
+  isolation: isolate;
+
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
+}
+
+.wrapped-page *,
+.wrapped-empty * {
+  box-sizing: border-box;
+}
+
+.wrapped-page a,
+.wrapped-page button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.wrapped-page :focus-visible,
+.wrapped-empty :focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 4px;
+}
+
+.wrapped-page button {
+  font-family: inherit;
+  cursor: pointer;
+}
+
+/* ========================================
+   HEADER
+======================================== */
+
+.wrapped-page .wrapped-header {
+  position: relative;
+  width: 100%;
+  max-width: 1600px;
+
+  margin: 0 auto;
+  padding: 20px clamp(20px, 5vw, 72px) 10px;
+
+  z-index: 10;
+}
+
+.wrapped-page .wrapped-topbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.wrapped-page .ws-brand {
+  font-family: var(--ws-display);
+  font-size: 27px;
+  letter-spacing: -0.5px;
+  color: inherit;
+  white-space: nowrap;
+}
+
+.wrapped-page .story-header-actions {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.wrapped-page .story-sound-toggle,
+.wrapped-page .ws-close {
+  display: grid;
+  place-items: center;
+
+  width: 42px;
+  height: 42px;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+
+  color: inherit;
+  background: transparent;
+  flex-shrink: 0;
+}
+
+.wrapped-page .story-sound-toggle:hover,
+.wrapped-page .ws-close:hover {
+  opacity: 0.7;
+}
+
+/* PROGRESS INDICATORS */
+
+.wrapped-page .wrapped-progress {
+  display: flex;
+  gap: 6px;
+  margin-top: 14px;
+}
+
+.wrapped-page .wrapped-progress button {
+  position: relative;
+
+  flex: 1;
+  min-width: 0;
+  height: 18px;
+
+  background: none;
+  border: 0;
+  color: inherit;
+  padding: 0;
+}
+
+.wrapped-page .wrapped-progress button::after {
+  content: "";
+  position: absolute;
+
+  inset: 7px 0;
+
+  border-radius: 8px;
+  background: currentColor;
+  opacity: 0.2;
+}
+
+.wrapped-page .wrapped-progress button.completed::after {
+  opacity: 1;
+}
+
+.wrapped-page .ws-audio-error {
+  margin-top: 8px;
+  font-size: 12px;
+}
+
+/* ========================================
+   SLIDE LAYOUT
+======================================== */
+
+.wrapped-page .wrapped-stage {
+  min-width: 0;
+  min-height: 0;
+
+  overflow: hidden;
+  touch-action: pan-y;
+}
+
+.wrapped-page .wrapped-slide {
+  width: 100%;
+  height: 100%;
+
+  min-height: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 25px clamp(22px, 7vw, 100px);
+
+  overflow-y: auto;
+  overflow-x: hidden;
+
+  overscroll-behavior: contain;
+  scrollbar-width: thin;
+}
+
+.wrapped-page .ws-content {
+  width: 100%;
+  max-width: 1100px;
+
+  flex: 0 0 auto;
+  min-width: 0;
+
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+
+  gap: clamp(14px, 2.5vh, 26px);
+
+  margin-block: auto;
+}
+
+.wrapped-page .ws-headline {
+  font-family: var(--ws-display);
+  font-size: clamp(48px, min(8vw, 10vh), 122px);
+
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 11px;
+  font-weight: 500;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-serif {
+  font-family: var(--ws-serif);
+  font-size: clamp(25px, 3.5vw, 46px);
+  line-height: 1.15;
+  font-weight: 400;
+  font-style: italic;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-small {
+  max-width: 650px;
+  font-size: 12px;
+  line-height: 1.6;
+  opacity: 0.8;
+}
+
+.wrapped-page .ws-green {
+  color: var(--ws-green);
+}
+
+.wrapped-page .ws-red {
+  color: #ff6371;
+}
+
+/* ========================================
+   SLIDE 1 — SCORE REVEAL
+======================================== */
+
+.wrapped-page .ws-reveal {
+  align-items: center;
+  text-align: center;
+  gap: 15px;
+}
+
+.wrapped-page .ws-names {
+  font-size: clamp(20px, 3vw, 36px);
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-big-score {
+  font-family: var(--ws-display);
+  font-size: clamp(125px, min(30vw, 33vh), 340px);
+
+  line-height: 1;
+  letter-spacing: -0.055em;
+
+  color: var(--ws-green);
+}
+
+.wrapped-page .ws-reveal h1 {
+  font-family: var(--ws-display);
+  text-transform: uppercase;
+  font-weight: 400;
+
+  font-size: clamp(35px, 6vw, 76px);
+  line-height: 1;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-reveal .ws-serif {
+  max-width: 720px;
+}
+
+.wrapped-page .ws-sound-button {
+  display: inline-flex;
+  justify-content: center;
+  align-items: center;
+  gap: 9px;
+
+  margin-top: 8px;
+
+  border: 1px solid currentColor;
+  border-radius: 50px;
+
+  background: transparent;
+  color: inherit;
+  padding: 12px 20px;
+
+  font-size: 12px;
+}
+
+/* ========================================
+   SLIDE 2 — SHARED STATISTICS
+======================================== */
+
+.wrapped-page .ws-dual-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+
+  border-block: 1px solid currentColor;
+}
+
+.wrapped-page .ws-dual-stats > div {
+  display: flex;
+  flex-direction: column;
+
+  padding: 24px;
+  min-width: 0;
+}
+
+.wrapped-page .ws-dual-stats > div + div {
+  border-left: 1px solid currentColor;
+}
+
+.wrapped-page .ws-dual-stats strong {
+  font-family: var(--ws-display);
+  font-size: clamp(75px, min(17vw, 23vh), 220px);
+
+  font-weight: 400;
+  line-height: 1;
+  letter-spacing: -0.035em;
+}
+
+.wrapped-page .ws-dual-stats span {
+  font-size: clamp(15px, 2.4vw, 28px);
+  font-weight: 600;
+  margin-top: 12px;
+}
+
+.wrapped-page .ws-playlist-totals {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+  gap: 24px;
+}
+
+.wrapped-page .ws-playlist-totals > div {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  min-width: 0;
+}
+
+.wrapped-page .ws-playlist-totals b {
+  font-family: var(--ws-display);
+  font-size: 35px;
+  font-weight: 400;
+}
+
+.wrapped-page .ws-playlist-totals span {
+  font-size: 13px;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   ALBUM ARTWORK AND SONG GRIDS
+======================================== */
+
+.wrapped-page .ws-song-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+
+  width: 100%;
+  gap: 20px;
+}
+
+.wrapped-page .ws-song {
+  display: block;
+  min-width: 0;
+  color: inherit;
+  text-decoration: none;
+}
+
+.wrapped-page .ws-album-art {
+  display: grid;
+  place-items: center;
+
+  width: 100%;
+  aspect-ratio: 1;
+
+  background: #12121212;
+  color: var(--ws-black);
+  overflow: hidden;
+}
+
+.wrapped-page .ws-album-art img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* Keep Spotify artwork uncropped and unaltered */
+
+.wrapped-page .ws-song-info {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+
+  padding-top: 12px;
+  min-width: 0;
+}
+
+.wrapped-page .ws-song-info > div {
+  min-width: 0;
+}
+
+.wrapped-page .ws-song-info strong {
+  display: block;
+
+  font-size: clamp(14px, 1.7vw, 21px);
+  line-height: 1.2;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-song-info p {
+  font-size: 12px;
+  line-height: 1.4;
+  margin-top: 5px;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-song-info svg {
+  flex-shrink: 0;
+}
+
+.wrapped-page a.ws-song:hover strong {
+  text-decoration: underline;
+}
+
+.wrapped-page .ws-spotify-credit {
+  display: inline-flex;
+  align-items: center;
+
+  background: var(--ws-black);
+  padding: 8px 12px;
+  border-radius: 6px;
+}
+
+.wrapped-page .ws-spotify-credit img {
+  display: block;
+  width: 82px;
+  height: auto;
+}
+
+.wrapped-page .ws-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+
+  border-bottom: 1px solid currentColor;
+  padding-bottom: 5px;
+
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.wrapped-page .ws-empty-note {
+  font-size: 16px;
+  line-height: 1.5;
+  padding: 15px 0;
+}
+
+/* ========================================
+   INDIVIDUAL ARTIST PROFILES
+======================================== */
+
+.wrapped-page .ws-profile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+  gap: 20px;
+}
+
+.wrapped-page .ws-profile {
+  min-width: 0;
+  color: var(--ws-black);
+
+  border: 1px solid var(--ws-black);
+  border-radius: 20px;
+  padding: 28px;
+}
+
+.wrapped-page .ws-profile h3 {
+  font-family: var(--ws-display);
+  font-size: clamp(28px, 4vw, 48px);
+  text-transform: uppercase;
+  font-weight: 400;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-profile > p {
+  font-size: 12px;
+  margin: 10px 0 20px;
+}
+
+.wrapped-page .ws-profile ol {
+  list-style: none;
+}
+
+.wrapped-page .ws-profile li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  border-top: 1px solid #12121235;
+  padding: 13px 0;
+  font-size: 14px;
+}
+
+.wrapped-page .ws-profile li > strong {
+  flex: 1;
+  min-width: 0;
+  overflow-wrap: anywhere;
+  text-transform: capitalize;
+}
+
+.wrapped-page .ws-profile li > small {
+  font-size: 12px;
+}
+
+/* ========================================
+   ARTIST COMPARISON TABLE
+======================================== */
+
+.wrapped-page .ws-comparison {
+  width: 100%;
+}
+
+.wrapped-page .ws-comparison-header,
+.wrapped-page .ws-comparison-row {
+  display: grid;
+  grid-template-columns: 1fr 2fr 1fr;
+
+  align-items: center;
+  text-align: center;
+  gap: 16px;
+
+  border-bottom: 1px solid #ffffff30;
+}
+
+.wrapped-page .ws-comparison-header {
+  font-size: 12px;
+  font-weight: 600;
+  padding: 12px 0;
+}
+
+.wrapped-page .ws-comparison-header span:first-child {
+  color: var(--ws-green);
+}
+
+.wrapped-page .ws-comparison-header span:last-child {
+  color: #ff6371;
+}
+
+.wrapped-page .ws-comparison-row {
+  padding: 12px 0;
+}
+
+.wrapped-page .ws-comparison-row strong {
+  font-family: var(--ws-display);
+  font-size: clamp(26px, 4vw, 48px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.wrapped-page .ws-comparison-row span {
+  font-size: clamp(12px, 1.8vw, 19px);
+  font-weight: 600;
+  text-transform: capitalize;
+  overflow-wrap: anywhere;
+}
+
+/* ========================================
+   THE TWIN ANTHEM
+======================================== */
+
+.wrapped-page .ws-anthem {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(20px, 5vw, 60px);
+
+  width: 100%;
+}
+
+.wrapped-page .ws-anthem > .ws-album-art {
+  max-width: 340px;
+}
+
+.wrapped-page .ws-anthem-copy {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 15px;
+  min-width: 0;
+}
+
+.wrapped-page .ws-anthem-copy h2 {
+  font-family: var(--ws-display);
+  font-size: clamp(32px, 5vw, 72px);
+  font-weight: 400;
+  line-height: 1.05;
+
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .ws-anthem-copy > p:not(.ws-serif) {
+  font-size: 18px;
+}
+
+/* ========================================
+   COMPATIBILITY METRICS
+======================================== */
+
+.wrapped-page .ws-metrics {
+  width: 100%;
+  max-width: 900px;
+
+  display: grid;
+  gap: 24px;
+}
+
+.wrapped-page .ws-metric-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  gap: 14px;
+  margin-bottom: 10px;
+
+  font-size: clamp(14px, 2vw, 20px);
+  font-weight: 600;
+}
+
+.wrapped-page .ws-metric-heading strong {
+  font-family: var(--ws-display);
+  font-size: 30px;
+  font-weight: 400;
+}
+
+.wrapped-page .ws-meter {
+  height: 20px;
+  border-radius: 20px;
+  background: #12121215;
+  overflow: hidden;
+}
+
+.wrapped-page .ws-meter > div {
+  height: 100%;
+  border-radius: 20px;
+}
+
+/* ========================================
+   ACTION BUTTONS
+======================================== */
+
+.wrapped-page .wrapped-action,
+.wrapped-empty .wrapped-action,
+.wrapped-page .ws-outline {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+
+  min-height: 48px;
+  padding: 12px 22px;
+
+  border: 1px solid var(--ws-black);
+  border-radius: 50px;
+
+  font-size: 13px;
+  font-weight: 700;
+
+  text-align: center;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.wrapped-page .wrapped-action,
+.wrapped-empty .wrapped-action {
+  background: var(--ws-black);
+  color: var(--ws-cream);
+}
+
+.wrapped-page .ws-outline {
+  background: transparent;
+  color: var(--ws-black);
+}
+
+.wrapped-page .wrapped-action:hover,
+.wrapped-page .ws-outline:hover {
+  opacity: 0.8;
+}
+
+/* ========================================
+   FINAL SHARE CARD
+======================================== */
+
+.wrapped-page .ws-ending {
+  align-items: center;
+  text-align: center;
+}
+
+.wrapped-page .ws-ending .ws-headline {
+  font-size: clamp(36px, 6vw, 76px);
+}
+
+.wrapped-page .share-card {
+  width: 100%;
+  max-width: 350px;
+}
+
+.wrapped-page .share-poster {
+  background: var(--ws-black);
+  color: var(--ws-cream);
+
+  border-radius: 16px;
+  padding: 24px;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+
+  text-align: center;
+}
+
+.wrapped-page .share-brand {
+  font-family: var(--ws-display);
+  font-size: 24px;
+  font-weight: 400;
+}
+
+.wrapped-page .share-names {
+  font-size: 17px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wrapped-page .share-score {
+  font-family: var(--ws-display);
+
+  font-size: clamp(86px, 13vw, 138px);
+  line-height: 1;
+  font-weight: 400;
+
+  letter-spacing: -0.04em;
+  color: var(--ws-green);
+}
+
+.wrapped-page .share-title {
+  font-family: var(--ws-display);
+  font-size: 26px;
+  line-height: 1.1;
+
+  font-weight: 400;
+  text-transform: uppercase;
+}
+
+.wrapped-page .share-stats {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+
+  width: 100%;
+  border-block: 1px solid #ffffff35;
+
+  margin: 8px 0;
+}
+
+.wrapped-page .share-stats > div {
+  display: flex;
+  flex-direction: column;
+
+  gap: 5px;
+  padding: 12px 6px;
+}
+
+.wrapped-page .share-stats > div + div {
+  border-left: 1px solid #ffffff35;
+}
+
+.wrapped-page .share-stats strong {
+  font-family: var(--ws-display);
+  font-size: 34px;
+  font-weight: 400;
+  color: var(--ws-green);
+}
+
+.wrapped-page .share-stats span {
+  font-size: 10px;
+}
+
+.wrapped-page .share-signature {
+  font-family: var(--ws-serif);
+  font-style: italic;
+  font-size: 23px;
+}
+
+.wrapped-page .share-card .wrapped-action {
+  width: 100%;
+  margin-top: 12px;
+}
+
+.wrapped-page .ws-ending-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+}
+
+/* ========================================
+   BOTTOM NAVIGATION
+======================================== */
+
+.wrapped-page .wrapped-navigation {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  flex-wrap: nowrap;
+
+  width: 100%;
+  gap: 16px;
+  padding: 12px clamp(20px, 5vw, 72px);
+
+  padding-bottom: max(
+    12px,
+    env(safe-area-inset-bottom)
+  );
+
+  border-top: 1px solid currentColor;
+  color: inherit;
+  background: transparent;
+
+  font-family: var(--ws-body);
+}
+
+.wrapped-page .wrapped-navigation button,
+.wrapped-page .ws-next-link {
+  display: grid;
+  place-items: center;
+
+  width: 46px;
+  height: 46px;
+
+  border: 1px solid currentColor;
+  border-radius: 50%;
+
+  background: transparent;
+  color: inherit;
+
+  flex-shrink: 0;
+}
+
+.wrapped-page .wrapped-navigation button:disabled {
+  opacity: 0.25;
+  cursor: default;
+}
+
+.wrapped-page .ws-page-count {
+  font-family: 'DM Mono', monospace;
+  font-size: 12px;
+  letter-spacing: 1.5px;
+  font-weight: 600;
+}
+
+/* EMPTY STATE */
+
+.wrapped-empty {
+  display: flex;
+  min-height: 100dvh;
+
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+
+  gap: 22px;
+  padding: 24px;
+
+  background: var(--ws-cream);
+  color: var(--ws-black);
+  text-align: center;
+}
+
+.wrapped-empty h1 {
+  font-family: var(--ws-display);
+  font-size: clamp(42px, 8vw, 90px);
+  font-weight: 400;
+}
+
+/* ========================================
+   DESKTOP ARTWORK SIZING
+======================================== */
+
+@media (min-width: 701px) {
+  .wrapped-page .ws-song-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 800px;
+  }
+
+  .wrapped-page .ws-song {
+    max-width: 245px;
+  }
+
+  .wrapped-page .ws-song-grid:has(> :nth-child(4)) {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    max-width: 1100px;
+  }
+}
+
+/* ========================================
+   MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 700px) {
+
+  .wrapped-page .wrapped-header {
+    padding: 16px 20px 8px;
+  }
+
+  .wrapped-page .ws-brand {
+    font-size: 23px;
+  }
+
+  .wrapped-page .story-header-actions {
+    gap: 9px;
+  }
+
+  .wrapped-page .story-sound-toggle,
+  .wrapped-page .ws-close {
+    width: 37px;
+    height: 37px;
+  }
+
+  .wrapped-page .wrapped-progress {
+    gap: 4px;
+    margin-top: 10px;
+  }
+
+  .wrapped-page .wrapped-slide {
+    padding: 20px;
+  }
+
+  .wrapped-page .ws-content {
+    gap: 18px;
+  }
+
+  .wrapped-page .ws-headline {
+    font-size: clamp(34px, 10vw, 57px);
+    line-height: 1.04;
+  }
+
+  .wrapped-page .ws-label {
+    font-size: 9px;
+    letter-spacing: 1px;
+  }
+
+  .wrapped-page .ws-serif {
+    font-size: 28px;
+  }
+
+  .wrapped-page .ws-small {
+    font-size: 11px;
+  }
+
+  /* SCORE */
+
+  .wrapped-page .ws-reveal {
+    gap: 16px;
+  }
+
+  .wrapped-page .ws-big-score {
+    font-size: clamp(102px, 32vw, 175px);
+  }
+
+  .wrapped-page .ws-reveal h1 {
+    font-size: 42px;
+  }
+
+  /* SHARED STATS */
+
+  .wrapped-page .ws-dual-stats > div {
+    padding: 20px 10px;
+  }
+
+  .wrapped-page .ws-dual-stats strong {
+    font-size: clamp(65px, 20vw, 100px);
+  }
+
+  .wrapped-page .ws-dual-stats span {
+    font-size: 15px;
+  }
+
+  .wrapped-page .ws-playlist-totals {
+    gap: 12px;
+  }
+
+  .wrapped-page .ws-playlist-totals > div {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 4px;
+  }
+
+  .wrapped-page .ws-playlist-totals b {
+    font-size: 30px;
+  }
+
+  .wrapped-page .ws-playlist-totals span {
+    font-size: 11px;
+  }
+
+  /* ALBUM GRID */
+
+  .wrapped-page .ws-song-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px 12px;
+  }
+
+  .wrapped-page .ws-song-info {
+    padding-top: 9px;
+  }
+
+  .wrapped-page .ws-song-info strong {
+    font-size: 13px;
+  }
+
+  .wrapped-page .ws-song-info p {
+    font-size: 11px;
+  }
+
+  .wrapped-page .ws-song-info svg {
+    width: 15px;
+  }
+
+  /* ARTIST PROFILES */
+
+  .wrapped-page .ws-profile-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 12px;
+  }
+
+  .wrapped-page .ws-profile {
+    padding: 17px;
+    border-radius: 16px;
+  }
+
+  .wrapped-page .ws-profile h3 {
+    font-size: 26px;
+  }
+
+  .wrapped-page .ws-profile > p {
+    margin: 6px 0 12px;
+  }
+
+  .wrapped-page .ws-profile li {
+    font-size: 12px;
+    padding: 9px 0;
+  }
+
+  .wrapped-page .ws-comparison-row {
+    padding: 11px 0;
+    gap: 10px;
+  }
+
+  .wrapped-page .ws-comparison-row strong {
+    font-size: 29px;
+  }
+
+  .wrapped-page .ws-comparison-row span {
+    font-size: 12px;
+  }
+
+  /* TWIN ANTHEM */
+
+  .wrapped-page .ws-anthem {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 18px;
+  }
+
+  .wrapped-page .ws-anthem > .ws-album-art {
+    max-width: 220px;
+  }
+
+  .wrapped-page .ws-anthem-copy h2 {
+    font-size: 37px;
+  }
+
+  .wrapped-page .ws-anthem-copy {
+    gap: 10px;
+  }
+
+  .wrapped-page .ws-anthem-copy > p:not(.ws-serif) {
+    font-size: 15px;
+  }
+
+  /* METRICS */
+
+  .wrapped-page .ws-metrics {
+    gap: 20px;
+  }
+
+  .wrapped-page .ws-metric-heading {
+    font-size: 14px;
+  }
+
+  .wrapped-page .ws-metric-heading strong {
+    font-size: 24px;
+  }
+
+  .wrapped-page .ws-meter {
+    height: 14px;
+  }
+
+  /* SHARE CARD */
+
+  .wrapped-page .ws-ending .ws-headline {
+    font-size: 33px;
+  }
+
+  .wrapped-page .share-card {
+    max-width: 280px;
+  }
+
+  .wrapped-page .share-poster {
+    padding: 18px;
+    gap: 10px;
+  }
+
+  .wrapped-page .share-brand {
+    font-size: 20px;
+  }
+
+  .wrapped-page .share-score {
+    font-size: 92px;
+  }
+
+  .wrapped-page .share-title {
+    font-size: 23px;
+  }
+
+  .wrapped-page .share-stats strong {
+    font-size: 28px;
+  }
+
+  .wrapped-page .share-signature {
+    font-size: 20px;
+  }
+
+  .wrapped-page .ws-ending-actions {
+    gap: 9px;
+  }
+
+  .wrapped-page .wrapped-action,
+  .wrapped-page .ws-outline {
+    min-height: 45px;
+    padding: 11px 17px;
+    font-size: 12px;
+  }
+
+  .wrapped-page .wrapped-navigation {
+    padding: 10px 20px;
+    padding-bottom: max(
+      10px,
+      env(safe-area-inset-bottom)
+    );
+  }
+
+  .wrapped-page .wrapped-navigation button,
+  .wrapped-page .ws-next-link {
+    width: 42px;
+    height: 42px;
+  }
+}
+
+/* EXTRA SMALL PHONES */
+
+@media (max-width: 360px) {
+  .wrapped-page .wrapped-slide {
+    padding: 16px;
+  }
+
+  .wrapped-page .ws-headline {
+    font-size: 33px;
+  }
+
+  .wrapped-page .ws-big-score {
+    font-size: 105px;
+  }
+
+  .wrapped-page .ws-serif {
+    font-size: 24px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .wrapped-page *,
+  .wrapped-page *::before,
+  .wrapped-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -1,0 +1,1016 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+.upload-page {
+  --upload-paper: #f3f0e7;
+  --upload-ink: #141414;
+  --upload-green: #1ed760;
+  --upload-red: #eb3344;
+  --upload-body: 'Space Grotesk', sans-serif;
+  --upload-serif: 'Instrument Serif', Georgia, serif;
+
+  min-height: 100vh;
+  width: 100%;
+  background: var(--upload-paper);
+  color: var(--upload-ink);
+  font-family: var(--upload-body);
+  overflow-x: clip;
+}
+
+.upload-page * {
+  box-sizing: border-box;
+}
+
+.upload-page :focus-visible {
+  outline: 2px solid #141414;
+  outline-offset: 4px;
+}
+
+/* NAVIGATION */
+
+.upload-page .upload-nav {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 28px 6%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+}
+
+.upload-page .upload-brand {
+  font-family: 'Anton', sans-serif;
+  font-size: 29px;
+  font-weight: 400;
+  letter-spacing: -0.5px;
+  color: var(--upload-ink);
+}
+
+.upload-page .upload-about {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.upload-page .upload-about:hover {
+  text-decoration: underline;
+}
+
+/* MAIN CONTAINER */
+
+.upload-page .upload-container {
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 6% 60px;
+}
+
+/* HEADER */
+
+.upload-page .upload-header {
+  text-align: left;
+  padding: 24px 0 20px;
+}
+
+.upload-page .upload-header h1 {
+  font-family: var(--upload-body);
+  font-size: clamp(46px, 6.5vw, 100px);
+  font-weight: 700;
+  line-height: 0.98;
+  letter-spacing: -0.065em;
+  margin: 0;
+  color: var(--upload-ink);
+}
+
+.upload-page .upload-header .upload-quote {
+  font-family: var(--upload-serif);
+  font-style: italic;
+  font-size: clamp(24px, 2.7vw, 39px);
+  line-height: 1.25;
+  color: var(--upload-ink);
+  margin-top: 25px;
+}
+
+/* SPOTIFY CONNECTION */
+
+.upload-page .spotify-status {
+  display: flex;
+  justify-content: flex-start;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 16px;
+  margin: 5px 0 26px;
+  color: var(--upload-ink);
+  font-size: 12px;
+  letter-spacing: 0;
+}
+
+.upload-page .spotify-status > img {
+  width: 85px;
+  height: auto;
+  display: block;
+}
+
+.upload-page .spotify-connect-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 10px 17px;
+  border: 1px solid var(--upload-ink);
+  border-radius: 40px;
+  background: transparent;
+  color: var(--upload-ink);
+  font-size: 12px;
+  font-weight: 600;
+  transition: background 0.2s;
+}
+
+.upload-page .spotify-connect-button:hover {
+  background: var(--upload-green);
+}
+
+.upload-page .spotify-connected {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: #176b38;
+  font-weight: 600;
+}
+
+.upload-page .spotify-connected button {
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  padding: 5px;
+  color: var(--upload-ink);
+  font-size: 11px;
+  text-decoration: underline;
+}
+
+/* THREE-COLUMN COMPARISON */
+
+.upload-page .playlist-grid {
+  display: grid;
+  grid-template-columns:
+    minmax(0, 1fr)
+    minmax(130px, 0.68fr)
+    minmax(0, 1fr);
+
+  align-items: center;
+  gap: clamp(18px, 2.4vw, 38px);
+  width: 100%;
+  max-width: none;
+  margin: 0;
+  padding: 0;
+}
+
+.upload-page .playlist-column {
+  min-width: 0;
+  align-self: stretch;
+  display: flex;
+  flex-direction: column;
+}
+
+.upload-page .playlist-column-label {
+  font-family: var(--upload-body);
+  font-size: 21px;
+  font-weight: 700;
+  margin-bottom: 15px;
+  letter-spacing: -0.5px;
+}
+
+/* PLAYLIST CARDS */
+
+.upload-page .playlist-card {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  border-radius: 0;
+  padding: clamp(20px, 2.3vw, 32px);
+  color: var(--upload-ink);
+  overflow: hidden;
+}
+
+.upload-page .green-card {
+  background: var(--upload-green);
+}
+
+.upload-page .red-card {
+  background: var(--upload-red);
+}
+
+.upload-page .playlist-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font: 10px 'DM Mono', monospace;
+  letter-spacing: 1.5px;
+  margin-bottom: 16px;
+}
+
+/* SQUARE ARTWORK */
+
+.upload-page .playlist-artwork {
+  width: 62%;
+  max-width: 210px;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #141414;
+  margin-bottom: 18px;
+}
+
+.upload-page .playlist-artwork img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* CARD TEXT */
+
+.upload-page .playlist-card h3 {
+  font-family: var(--upload-body);
+  font-size: clamp(22px, 2.3vw, 33px);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -1px;
+  overflow-wrap: anywhere;
+  margin: 0;
+}
+
+.upload-page .playlist-card .playlist-subtitle {
+  font-size: 13px;
+  line-height: 1.5;
+  margin: 9px 0 22px;
+  opacity: 1;
+}
+
+/* FORM LABELS */
+
+.upload-page .playlist-card label {
+  display: block;
+  font-family: var(--upload-body);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0;
+  margin: 14px 0 7px;
+}
+
+/* INPUTS */
+
+.upload-page .playlist-card input {
+  display: block;
+  width: 100%;
+  min-width: 0;
+  min-height: 45px;
+  padding: 13px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  background: var(--upload-paper);
+  color: var(--upload-ink);
+  font-family: var(--upload-body);
+  font-size: 12px;
+  outline: none;
+}
+
+.upload-page .playlist-card input::placeholder {
+  color: #6e6e68;
+}
+
+.upload-page .playlist-card input:focus {
+  border-color: var(--upload-ink);
+}
+
+.upload-page .playlist-input {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  border: 1px solid transparent;
+  border-radius: 0;
+  padding: 0 12px;
+  background: var(--upload-paper);
+}
+
+.upload-page .playlist-input input {
+  min-width: 0;
+  padding: 13px 0;
+  border: none;
+  background: transparent;
+}
+
+.upload-page .playlist-input svg {
+  flex-shrink: 0;
+}
+
+.upload-page .playlist-input:focus-within {
+  border-color: var(--upload-ink);
+}
+
+.upload-page .playlist-validation {
+  min-height: 26px;
+  padding-top: 8px;
+}
+
+.upload-page .valid-link,
+.upload-page .invalid-link {
+  display: block;
+  margin: 0;
+  font-size: 10px;
+  font-weight: 600;
+  line-height: 1.4;
+  color: var(--upload-ink);
+}
+
+.upload-page .invalid-link {
+  text-decoration: underline;
+}
+
+/* CENTRAL VINYL PHOTOGRAPH */
+
+.upload-page .connection-art {
+  width: 100%;
+  min-width: 0;
+  text-align: center;
+  align-self: center;
+}
+
+.upload-page .connection-art img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.upload-page .connection-art > span {
+  display: block;
+  font-family: 'DM Mono', monospace;
+  font-size: 8px;
+  letter-spacing: 1px;
+  line-height: 1.5;
+  margin-top: 14px;
+  color: #69695f;
+}
+
+/* COMPARE BUTTON */
+
+.upload-page .compare-section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 17px;
+  padding: 34px 0 0;
+}
+
+.upload-page .compare-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 30px;
+  width: min(100%, 360px);
+  min-height: 58px;
+  padding: 17px 28px;
+  background: var(--upload-ink);
+  color: var(--upload-paper);
+  border: 1px solid var(--upload-ink);
+  border-radius: 50px;
+  font-family: var(--upload-body);
+  font-size: 17px;
+  font-weight: 600;
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    color 0.2s,
+    transform 0.2s;
+}
+
+.upload-page .compare-button:not(:disabled):hover {
+  background: var(--upload-green);
+  color: var(--upload-ink);
+  transform: translateY(-2px);
+}
+
+.upload-page .compare-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-page .compare-button svg {
+  flex-shrink: 0;
+}
+
+/* TEST LINKS */
+
+.upload-page .demo-button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  border: none;
+  background: transparent;
+  color: #55554d;
+  font-family: var(--upload-body);
+  font-size: 11px;
+  cursor: pointer;
+}
+
+.upload-page .demo-button:hover {
+  text-decoration: underline;
+}
+
+.upload-page .demo-button:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.upload-page .demo-notice {
+  color: #69695f;
+  font-family: var(--upload-serif);
+  font-style: italic;
+  font-size: 21px;
+  text-align: center;
+}
+
+/* LOADING AND ERROR STATES */
+
+.upload-page .loading-icon {
+  animation: upload-loading-spin 1s linear infinite;
+}
+
+@keyframes upload-loading-spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.upload-page .analysis-status {
+  color: #176b38;
+  font-size: 13px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.upload-page .api-error {
+  width: 100%;
+  max-width: 520px;
+  padding: 14px 20px;
+  border: 1px solid #a21c2c;
+  background: #fce1df;
+  color: #8b1427;
+  border-radius: 0;
+  font-size: 13px;
+  line-height: 1.5;
+  text-align: center;
+}
+
+/* FOOTER */
+
+.upload-page .upload-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 14px;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 22px 6%;
+  border-top: 1px solid #14141425;
+  color: #69695f;
+  font-family: var(--upload-body);
+  font-size: 10px;
+  letter-spacing: 1px;
+}
+
+/* TABLET */
+
+@media (max-width: 1000px) {
+  .upload-page .upload-container {
+    padding-inline: 5%;
+  }
+
+  .upload-page .upload-nav {
+    padding-inline: 5%;
+  }
+
+  .upload-page .playlist-grid {
+    grid-template-columns:
+      minmax(0, 1fr)
+      minmax(100px, 0.48fr)
+      minmax(0, 1fr);
+
+    gap: 18px;
+  }
+
+  .upload-page .playlist-card {
+    padding: 20px;
+  }
+
+  .upload-page .playlist-artwork {
+    width: 75%;
+  }
+
+  .upload-page .connection-art > span {
+    font-size: 7px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .upload-page .upload-nav {
+    padding: 22px 20px;
+  }
+
+  .upload-page .upload-brand {
+    font-size: 24px;
+  }
+
+  .upload-page .upload-about {
+    font-size: 13px;
+  }
+
+  .upload-page .upload-container {
+    padding: 0 20px 40px;
+  }
+
+  .upload-page .upload-header {
+    padding: 24px 0 18px;
+  }
+
+  .upload-page .upload-header h1 {
+    font-size: clamp(40px, 10vw, 65px);
+    letter-spacing: -0.055em;
+    line-height: 1.02;
+  }
+
+  .upload-page .upload-header h1 br {
+    display: none;
+  }
+
+  .upload-page .upload-header .upload-quote {
+    font-size: 26px;
+    margin-top: 20px;
+  }
+
+  .upload-page .spotify-status {
+    gap: 12px;
+    margin-bottom: 25px;
+  }
+
+  .upload-page .playlist-grid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 22px;
+  }
+
+  .upload-page .playlist-column-label {
+    font-size: 20px;
+    margin-bottom: 12px;
+  }
+
+  .upload-page .playlist-card {
+    padding: 24px;
+  }
+
+  .upload-page .playlist-artwork {
+    width: 52%;
+    max-width: 180px;
+  }
+
+  .upload-page .playlist-card h3 {
+    font-size: 27px;
+  }
+
+  .upload-page .playlist-card input {
+    font-size: 16px;
+    min-height: 48px;
+  }
+
+  .upload-page .connection-art {
+    width: 135px;
+    margin: 0 auto;
+  }
+
+  .upload-page .connection-art > span {
+    font-size: 7px;
+    margin-top: 9px;
+  }
+
+  .upload-page .compare-section {
+    padding-top: 28px;
+  }
+
+  .upload-page .compare-button {
+    width: 100%;
+    max-width: none;
+    font-size: 16px;
+  }
+
+  .upload-page .upload-footer {
+    padding: 20px;
+    font-size: 9px;
+  }
+}
+
+/* REDUCED MOTION */
+
+@media (prefers-reduced-motion: reduce) {
+  .upload-page *,
+  .upload-page *::before,
+  .upload-page *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* REFINED EDITORIAL DESIGN */
+
+.upload-page .playlist-card {
+  border-radius: 24px;
+  padding: 28px;
+  transition: transform 0.3s ease;
+}
+
+.upload-page .green-card {
+  background: #1ed760;
+}
+
+.upload-page .red-card {
+  background: #ed3545;
+}
+
+/* Album artwork */
+
+.upload-page .playlist-artwork {
+  border-radius: 12px;
+  width: 58%;
+  max-width: 210px;
+  margin-bottom: 22px;
+}
+
+.upload-page .playlist-artwork img {
+  border-radius: 12px;
+}
+
+/* Circular vinyl photograph */
+
+.upload-page .connection-art {
+  width: 100%;
+  max-width: 300px;
+  margin: 0 auto;
+}
+
+.upload-page .connection-art img {
+  width: 100%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  object-fit: cover;
+  object-position: center;
+  box-shadow: 0 12px 28px #00000018;
+}
+
+.upload-page .connection-art > span {
+  margin-top: 22px;
+  font-size: 9px;
+  letter-spacing: 1.5px;
+}
+
+/* Softer input fields */
+
+.upload-page .playlist-card input {
+  border-radius: 8px;
+}
+
+.upload-page .playlist-input {
+  border-radius: 8px;
+}
+
+.upload-page .playlist-input input {
+  border-radius: 0;
+}
+
+/* Refined typography */
+
+.upload-page .playlist-card h3 {
+  letter-spacing: -1.2px;
+}
+
+.upload-page .playlist-card-top {
+  opacity: 0.7;
+  margin-bottom: 20px;
+}
+
+.upload-page .playlist-validation {
+  min-height: 18px;
+}
+
+/* Keep the disabled button visually consistent */
+
+.upload-page .compare-button:disabled {
+  background: #141414;
+  opacity: 0.65;
+}
+
+/* Mobile refinement */
+
+@media (max-width: 700px) {
+  .upload-page .playlist-card {
+    border-radius: 20px;
+    padding: 22px;
+  }
+
+  .upload-page .connection-art {
+    width: 155px;
+  }
+
+  .upload-page .playlist-artwork {
+    width: 55%;
+  }
+}
+/* =====================================
+   PUBLIC DEMO EXPERIENCE
+===================================== */
+
+.mt-demo-banner {
+  display: flex;
+  align-items: flex-start;
+  gap: 14px;
+  max-width: 600px;
+  margin: 25px auto;
+  padding: 18px 24px;
+  background: #d8c7fa;
+  color: #121212;
+  border-radius: 18px;
+  border: 1px solid #12121220;
+}
+
+.mt-demo-banner svg {
+  flex-shrink: 0;
+  margin-top: 3px;
+}
+
+.mt-demo-banner strong {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+.mt-demo-banner p {
+  font-size: 13px;
+  line-height: 1.6;
+  margin-top: 6px;
+}
+
+.mt-demo-card {
+  border-radius: 24px;
+  overflow: hidden;
+  padding: 22px;
+  color: #121212;
+}
+
+.mt-demo-artwork {
+  width: 100%;
+  aspect-ratio: 1.6;
+  object-fit: cover;
+  border-radius: 14px;
+}
+
+.mt-demo-info {
+  margin: 20px 0;
+}
+
+.mt-demo-info > span {
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1.5px;
+}
+
+.mt-demo-info h2 {
+  font-family: "Anton", sans-serif;
+  font-weight: 400;
+  font-size: 42px;
+  line-height: 1.1;
+  text-transform: uppercase;
+  margin: 10px 0;
+}
+
+.mt-demo-info p {
+  font-size: 13px;
+  margin: 0;
+}
+
+.mt-demo-tracks {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.mt-demo-track {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px;
+  background: #0000000c;
+  border: 1px solid #00000020;
+  border-radius: 12px;
+}
+
+.mt-demo-track svg {
+  flex-shrink: 0;
+}
+
+.mt-demo-track strong,
+.mt-demo-track small {
+  display: block;
+}
+
+.mt-demo-track strong {
+  font-size: 13px;
+}
+
+.mt-demo-track small {
+  font-size: 11px;
+  margin-top: 4px;
+}
+
+@media (max-width: 760px) {
+  .mt-demo-banner {
+    margin: 20px 0;
+  }
+
+  .mt-demo-card {
+    padding: 18px;
+  }
+
+  .mt-demo-info h2 {
+    font-size: 34px;
+  }
+}
+/* ===================================
+   COMPARISON MODE SELECTOR
+=================================== */
+
+.comparison-modes {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 8px;
+  width: fit-content;
+  max-width: 100%;
+  margin: 25px auto;
+  padding: 6px;
+
+  background: #e6e2d8;
+  border: 1px solid #12121220;
+  border-radius: 50px;
+}
+
+.comparison-modes button {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+
+  padding: 14px 22px;
+  background: transparent;
+  color: #121212;
+
+  border: none;
+  border-radius: 50px;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 13px;
+  font-weight: 700;
+
+  cursor: pointer;
+  transition: background 0.2s ease;
+}
+
+.comparison-modes button.active {
+  background: #121212;
+  color: #f3f0e7;
+}
+
+.comparison-modes button.active svg {
+  color: #1ed760;
+}
+
+.spotify-beta-note,
+.manual-mode-note {
+  width: 100%;
+  text-align: center;
+  color: #66645c;
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.manual-mode-note {
+  margin: 16px auto 32px;
+}
+
+/* ===================================
+   MANUAL PLAYLIST CARD
+=================================== */
+
+.manual-card {
+  border-radius: 24px;
+  padding: 24px;
+  overflow: hidden;
+  color: #121212;
+}
+
+.manual-artwork {
+  display: block;
+  width: 100%;
+  aspect-ratio: 1.8;
+  object-fit: cover;
+  border-radius: 15px;
+  margin-bottom: 20px;
+}
+
+.manual-card h2 {
+  font-family: "Anton", sans-serif;
+  font-size: clamp(28px, 4vw, 44px);
+  font-weight: 400;
+  text-transform: uppercase;
+  margin: 16px 0;
+}
+
+.manual-card label {
+  display: block;
+  font-family: "DM Mono", monospace;
+  font-size: 10px;
+  letter-spacing: 1px;
+  margin-top: 18px;
+}
+
+.manual-card input,
+.manual-card textarea {
+  display: block;
+  width: 100%;
+  margin-top: 8px;
+
+  border: 1px solid #12121235;
+  border-radius: 12px;
+
+  background: #ffffff35;
+  color: #121212;
+
+  font-family: "Space Grotesk", sans-serif;
+  font-size: 14px;
+  padding: 14px;
+  outline: none;
+}
+
+.manual-card textarea {
+  min-height: 170px;
+  line-height: 1.8;
+  resize: vertical;
+}
+
+.manual-card input::placeholder,
+.manual-card textarea::placeholder {
+  color: #12121270;
+}
+
+.manual-card input:focus,
+.manual-card textarea:focus {
+  border-color: #121212;
+}
+
+.manual-card-footer {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+
+  font-size: 11px;
+  margin-top: 14px;
+}
+
+@media (max-width: 760px) {
+
+  .comparison-modes {
+    margin: 20px auto;
+    gap: 4px;
+  }
+
+  .comparison-modes button {
+    padding: 12px 15px;
+    font-size: 11px;
+  }
+
+  .comparison-modes button svg {
+    width: 15px;
+    height: 15px;
+  }
+
+  .manual-card {
+    padding: 20px;
+  }
+
+  .manual-card input,
+  .manual-card textarea {
+    font-size: 16px;
+  }
+
+}

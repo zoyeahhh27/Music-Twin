@@ -1,0 +1,828 @@
+@import url('https://fonts.googleapis.com/css2?family=Anton&family=Instrument+Serif:ital@0;1&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+.mt-home {
+  --ink: #141414;
+  --paper: #f3f0e7;
+  --accent: #1ed760;
+  --red: #eb3344;
+  --edge: 6vw;
+  --display: 'Anton', sans-serif;
+  --body: 'Space Grotesk', sans-serif;
+  --serif: 'Instrument Serif', Georgia, serif;
+
+  width: 100%;
+  min-height: 100vh;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--body);
+  overflow-x: clip;
+}
+
+.mt-home h1,
+.mt-home h2,
+.mt-home h3 {
+  font-family: var(--display);
+  font-weight: 400;
+  line-height: 1.02;
+}
+
+.mt-home a,
+.mt-home button {
+  -webkit-tap-highlight-color: transparent;
+}
+
+.mt-home :focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+
+.mt-home section[id] {
+  scroll-margin-top: 25px;
+}
+
+/* NAVIGATION */
+
+.mt-home .mt-nav {
+  min-height: 84px;
+  padding: 18px var(--edge);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  border-bottom: 1px solid var(--ink);
+}
+
+.mt-home .mt-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  font-size: 23px;
+  letter-spacing: -1.5px;
+  white-space: nowrap;
+}
+
+.mt-home .mt-brand > span > span {
+  color: #168c43;
+}
+
+.mt-home .mt-nav-links {
+  display: flex;
+  gap: 32px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.7px;
+}
+
+.mt-home .mt-nav-links a:hover {
+  color: #168c43;
+}
+
+.mt-home .mt-nav-cta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  border: 1px solid var(--ink);
+  padding: 13px 18px;
+  font-size: 11px;
+  font-weight: 700;
+  transition: background 0.2s;
+}
+
+.mt-home .mt-nav-cta:hover {
+  background: var(--accent);
+}
+
+/* HERO */
+
+.mt-home .mt-hero {
+  display: grid;
+  grid-template-columns: 1.15fr 0.85fr;
+  align-items: center;
+  gap: 5vw;
+  min-height: 650px;
+  padding: 64px var(--edge) 76px;
+}
+
+.mt-home .mt-hero-copy {
+  min-width: 0;
+}
+
+.mt-home .mt-kicker {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  margin-bottom: 28px;
+}
+
+.mt-home .mt-dot {
+  width: 9px;
+  height: 9px;
+  background: var(--accent);
+  border-radius: 50%;
+}
+
+.mt-home .mt-hero h1 {
+  font-size: clamp(55px, 7.3vw, 125px);
+  letter-spacing: -0.025em;
+  line-height: 1.02;
+}
+
+.mt-home .mt-hero h1 span {
+  color: #168c43;
+}
+
+.mt-home .mt-hero-description {
+  font-size: 16px;
+  line-height: 1.7;
+  max-width: 400px;
+  margin-top: 26px;
+}
+
+.mt-home .mt-button {
+  display: inline-flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 28px;
+  background: var(--accent);
+  color: var(--ink);
+  min-height: 60px;
+  padding: 18px 24px;
+  border: 1px solid var(--ink);
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: 0.4px;
+  transition: background 0.2s, color 0.2s;
+}
+
+.mt-home .mt-hero .mt-button {
+  margin-top: 30px;
+}
+
+.mt-home .mt-button:hover {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mt-home .mt-button svg {
+  flex-shrink: 0;
+  transition: transform 0.2s;
+}
+
+.mt-home .mt-button:hover svg {
+  transform: translateX(4px);
+}
+
+.mt-home .mt-spotify {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-top: 28px;
+}
+
+.mt-home .mt-spotify span {
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  color: #606058;
+}
+
+.mt-home .mt-spotify img {
+  width: 82px;
+  height: auto;
+  display: block;
+}
+
+/* HERO ARTWORK */
+
+.mt-home .mt-hero-art {
+  min-width: 0;
+  background: var(--ink);
+  color: var(--paper);
+  padding: 18px;
+}
+
+.mt-home .mt-art-top,
+.mt-home .mt-art-bottom {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 9px;
+  letter-spacing: 1px;
+  font-weight: 600;
+}
+
+.mt-home .mt-art-top {
+  padding-bottom: 17px;
+}
+
+.mt-home .mt-art-bottom {
+  padding-top: 17px;
+}
+
+.mt-home .mt-art-bottom svg {
+  color: var(--accent);
+}
+
+.mt-home .mt-record-frame {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #202020;
+}
+
+.mt-home .mt-record {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mt-home .mt-record-sticker {
+  position: absolute;
+  right: 14px;
+  bottom: 14px;
+  width: 115px;
+  height: 115px;
+  border-radius: 50%;
+  background: var(--accent);
+  color: var(--ink);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--display);
+  font-size: 17px;
+  line-height: 1.1;
+  transform: rotate(-12deg);
+}
+
+.mt-home .mt-record-sticker svg {
+  margin-bottom: 5px;
+}
+
+/* TYPOGRAPHIC STRIP */
+
+.mt-home .mt-strip {
+  display: flex;
+  overflow: hidden;
+  background: var(--accent);
+  border-block: 1px solid var(--ink);
+  padding: 15px 0;
+  user-select: none;
+}
+
+.mt-home .mt-strip > div {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  padding-right: 28px;
+  flex-shrink: 0;
+  white-space: nowrap;
+  font-family: var(--display);
+  font-size: 25px;
+  letter-spacing: 1px;
+}
+
+/* GENRE SECTION */
+
+.mt-home .mt-genres {
+  padding: 80px var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mt-home .mt-section-label {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.3px;
+}
+
+.mt-home .mt-genres .mt-section-label {
+  color: #aaa99f;
+}
+
+.mt-home .mt-genre-heading {
+  display: grid;
+  grid-template-columns: 1.5fr 0.5fr;
+  align-items: end;
+  gap: 40px;
+  margin: 40px 0;
+}
+
+.mt-home .mt-genre-heading h2 {
+  font-size: clamp(42px, 6.2vw, 100px);
+  letter-spacing: -0.02em;
+}
+
+.mt-home .mt-genre-heading h2 span {
+  color: var(--accent);
+}
+
+.mt-home .mt-genre-heading p {
+  font-size: 14px;
+  line-height: 1.8;
+  color: #c5c3ba;
+}
+
+.mt-home .mt-genre-grid {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+
+.mt-home .mt-genre-card {
+  min-width: 0;
+  border: 1px solid #ffffff30;
+}
+
+.mt-home .mt-genre-image {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #282828;
+}
+
+.mt-home .mt-genre-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.mt-home .mt-genre-number {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  padding: 6px 9px;
+  background: var(--paper);
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.mt-home .mt-genre-caption {
+  padding: 17px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  color: var(--ink);
+}
+
+.mt-home .mt-genre-caption h3 {
+  font-size: clamp(17px, 2vw, 30px);
+}
+
+.mt-home .mt-genre-caption svg {
+  flex-shrink: 0;
+}
+
+.mt-home .mt-genre-note {
+  text-align: center;
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(23px, 3vw, 38px);
+  margin-top: 42px;
+}
+
+/* SAMPLE REPORT */
+
+.mt-home .mt-preview {
+  display: grid;
+  grid-template-columns: 1fr 0.85fr;
+  gap: 9vw;
+  align-items: center;
+  padding: 100px var(--edge);
+}
+
+.mt-home .mt-preview-copy h2 {
+  font-size: clamp(60px, 8vw, 120px);
+  margin-top: 30px;
+}
+
+.mt-home .mt-preview-copy p {
+  max-width: 380px;
+  line-height: 1.8;
+  margin-top: 25px;
+}
+
+.mt-home .mt-text-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 8px;
+  margin-top: 30px;
+  font-size: 12px;
+  font-weight: 700;
+}
+
+.mt-home .mt-text-link:hover {
+  color: #168c43;
+}
+
+.mt-home .mt-sample {
+  background: var(--accent);
+  border: 1px solid var(--ink);
+  padding: 28px;
+  text-align: center;
+  box-shadow: 9px 9px 0 var(--ink);
+}
+
+.mt-home .mt-sample-top {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 18px;
+}
+
+.mt-home .mt-sample-names {
+  font-weight: 700;
+  letter-spacing: 3px;
+  margin-top: 30px;
+}
+
+.mt-home .mt-sample-names span {
+  color: #31533a;
+}
+
+.mt-home .mt-score {
+  font-family: var(--display);
+  font-size: clamp(100px, 13vw, 190px);
+  line-height: 1.1;
+  letter-spacing: -5px;
+}
+
+.mt-home .mt-score span {
+  font-size: 0.48em;
+  letter-spacing: -2px;
+}
+
+.mt-home .mt-sample-title {
+  font-family: var(--display);
+  font-size: clamp(25px, 3vw, 40px);
+}
+
+.mt-home .mt-sample-stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  border-block: 1px solid var(--ink);
+  margin-top: 26px;
+}
+
+.mt-home .mt-sample-stats > div {
+  padding: 18px 8px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.mt-home .mt-sample-stats > div + div {
+  border-left: 1px solid var(--ink);
+}
+
+.mt-home .mt-sample-stats strong {
+  font-family: var(--display);
+  font-size: 40px;
+  font-weight: 400;
+}
+
+.mt-home .mt-sample-stats span {
+  font-size: 10px;
+  font-weight: 700;
+}
+
+.mt-home .mt-sample-note {
+  font-size: 10px;
+  margin-top: 18px;
+}
+
+/* HOW IT WORKS */
+
+.mt-home .mt-how {
+  padding: 80px var(--edge);
+  border-top: 1px solid var(--ink);
+}
+
+.mt-home .mt-how h2 {
+  font-size: clamp(48px, 7vw, 100px);
+  margin: 35px 0 40px;
+}
+
+.mt-home .mt-steps {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  border: 1px solid var(--ink);
+}
+
+.mt-home .mt-step {
+  padding: 28px;
+  min-height: 240px;
+}
+
+.mt-home .mt-step + .mt-step {
+  border-left: 1px solid var(--ink);
+}
+
+.mt-home .mt-step-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 30px;
+}
+
+.mt-home .mt-step-top span {
+  font-family: var(--display);
+  font-size: 38px;
+  color: #168c43;
+}
+
+.mt-home .mt-step h3 {
+  font-size: clamp(23px, 2.5vw, 36px);
+}
+
+.mt-home .mt-step p {
+  font-size: 14px;
+  line-height: 1.7;
+  margin-top: 14px;
+}
+
+/* FINAL CTA */
+
+.mt-home .mt-final {
+  padding: 90px var(--edge);
+  text-align: center;
+  background: var(--accent);
+  border-top: 1px solid var(--ink);
+}
+
+.mt-home .mt-final-label {
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 2px;
+}
+
+.mt-home .mt-final h2 {
+  font-size: clamp(52px, 10vw, 145px);
+  letter-spacing: -0.025em;
+  margin: 25px 0 35px;
+}
+
+.mt-home .mt-final .mt-button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.mt-home .mt-final .mt-button:hover {
+  background: var(--paper);
+  color: var(--ink);
+}
+
+/* FOOTER */
+
+.mt-home .mt-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 24px;
+  padding: 28px var(--edge);
+  background: var(--ink);
+  color: var(--paper);
+  font-family: var(--body);
+  font-size: 10px;
+  letter-spacing: 0.5px;
+  border: 0;
+}
+
+.mt-home .mt-footer .mt-brand > span > span {
+  color: var(--accent);
+}
+
+.mt-home .mt-footer p {
+  max-width: 300px;
+  line-height: 1.6;
+  color: #b9b9b0;
+}
+
+/* TABLET */
+
+@media (max-width: 1050px) {
+  .mt-home {
+    --edge: 5vw;
+  }
+
+  .mt-home .mt-hero {
+    min-height: auto;
+    gap: 28px;
+  }
+
+  .mt-home .mt-hero h1 {
+    font-size: clamp(48px, 7.5vw, 90px);
+  }
+
+  .mt-home .mt-genre-heading {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+
+  .mt-home .mt-genre-heading p {
+    max-width: 460px;
+  }
+
+  .mt-home .mt-step {
+    padding: 22px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 700px) {
+  .mt-home {
+    --edge: 20px;
+  }
+
+  .mt-home .mt-nav {
+    min-height: 70px;
+    gap: 12px;
+  }
+
+  .mt-home .mt-brand {
+    font-size: 19px;
+  }
+
+  .mt-home .mt-brand svg {
+    width: 23px;
+  }
+
+  .mt-home .mt-nav-links {
+    display: none;
+  }
+
+  .mt-home .mt-nav-cta {
+    padding: 10px;
+    font-size: 9px;
+    gap: 6px;
+  }
+
+  .mt-home .mt-hero {
+    grid-template-columns: minmax(0, 1fr);
+    padding-top: 45px;
+    padding-bottom: 35px;
+    gap: 35px;
+  }
+
+  .mt-home .mt-kicker {
+    font-size: 9px;
+    letter-spacing: 1.1px;
+    margin-bottom: 20px;
+  }
+
+  .mt-home .mt-hero h1 {
+    font-size: clamp(44px, 12vw, 82px);
+  }
+
+  .mt-home .mt-hero-description {
+    font-size: 15px;
+    margin-top: 20px;
+  }
+
+  .mt-home .mt-button {
+    min-height: 55px;
+    padding: 15px 18px;
+    font-size: 11px;
+  }
+
+  .mt-home .mt-hero-art {
+    padding: 12px;
+  }
+
+  .mt-home .mt-record-sticker {
+    width: 92px;
+    height: 92px;
+    font-size: 14px;
+  }
+
+  .mt-home .mt-strip > div {
+    font-size: 20px;
+    gap: 20px;
+    padding-right: 20px;
+  }
+
+  .mt-home .mt-genres,
+  .mt-home .mt-preview,
+  .mt-home .mt-how,
+  .mt-home .mt-final {
+    padding-block: 55px;
+  }
+
+  .mt-home .mt-section-label {
+    font-size: 8px;
+    letter-spacing: 0.7px;
+  }
+
+  .mt-home .mt-section-label > span:last-child {
+    text-align: right;
+  }
+
+  .mt-home .mt-genre-heading {
+    margin: 28px 0;
+  }
+
+  .mt-home .mt-genre-heading h2 {
+    font-size: clamp(35px, 9vw, 65px);
+  }
+
+  .mt-home .mt-genre-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+  }
+
+  .mt-home .mt-genre-caption {
+    padding: 12px 10px;
+  }
+
+  .mt-home .mt-genre-caption h3 {
+    font-size: 19px;
+  }
+
+  .mt-home .mt-genre-caption svg {
+    width: 16px;
+  }
+
+  .mt-home .mt-preview {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 35px;
+  }
+
+  .mt-home .mt-preview-copy h2 {
+    font-size: 65px;
+  }
+
+  .mt-home .mt-sample {
+    padding: 20px;
+    margin-right: 8px;
+  }
+
+  .mt-home .mt-score {
+    font-size: 130px;
+  }
+
+  .mt-home .mt-steps {
+    grid-template-columns: 1fr;
+  }
+
+  .mt-home .mt-step {
+    min-height: auto;
+    padding: 25px;
+  }
+
+  .mt-home .mt-step + .mt-step {
+    border-left: 0;
+    border-top: 1px solid var(--ink);
+  }
+
+  .mt-home .mt-final h2 {
+    font-size: clamp(40px, 10vw, 70px);
+  }
+
+  .mt-home .mt-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mt-home *,
+  .mt-home *::before,
+  .mt-home *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+/* ROUNDED CTA BUTTONS */
+
+a[href="/upload"],
+.mt-home .mt-button,
+.mt-home .mt-small {
+  border-radius: 999px !important;
+  transition: transform 0.2s ease;
+}
+
+.mt-home .mt-button:hover {
+  transform: translateY(-3px);
+}
