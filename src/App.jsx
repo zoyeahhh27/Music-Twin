@@ -97,11 +97,6 @@ function Home() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.65 }}
           >
-            <div className="mt-kicker">
-              <span className="mt-dot" />
-              MUSIC IS A LOVE LANGUAGE.
-            </div>
-
             <h1>
               NEED SOMEONE
               <br />
@@ -110,26 +105,28 @@ function Home() {
               <span>YOUR VIBE?</span>
             </h1>
 
-            <p className="mt-hero-description">
-              Different playlists. Shared feelings.
-              Discover how closely your music taste
-              matches someone else's.
-            </p>
+            <div className="mt-hero-details">
+              <p className="mt-hero-description">
+                Different playlists. Shared feelings.
+                Discover how closely your music taste
+                matches someone else's.
+              </p>
 
-            <a className="mt-button" href="/upload">
-              FIND YOUR MUSIC TWIN
-              <ArrowRight size={22} />
-            </a>
+              <a className="mt-button" href="/upload">
+                FIND YOUR MUSIC TWIN
+                <ArrowRight size={22} />
+              </a>
 
-            <div className="mt-spotify">
-              {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_SPOTIFY === "true") ? (
-                <>
-                  <span>COMPARE PLAYLISTS FROM</span>
-                  <img src="/spotify-logo.svg" alt="Spotify" />
-                </>
-              ) : (
-                <span>TRY THE DEMO · NO LOGIN REQUIRED</span>
-              )}
+              <div className="mt-spotify">
+                {(import.meta.env.DEV || import.meta.env.VITE_ENABLE_SPOTIFY === "true") ? (
+                  <>
+                    <span>COMPARE PLAYLISTS FROM</span>
+                    <img src="/spotify-logo.svg" alt="Spotify" />
+                  </>
+                ) : (
+                  <span>TRY THE DEMO · NO LOGIN REQUIRED</span>
+                )}
+              </div>
             </div>
           </motion.div>
 
